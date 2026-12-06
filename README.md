@@ -67,7 +67,7 @@ If you are in linux and your distribution restricts system-wide pip installation
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install -r requirements.txt
-python3 cli.py
+python3 app.py
 ```
 
 
