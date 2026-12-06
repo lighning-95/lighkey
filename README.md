@@ -7,14 +7,23 @@ lighKey is a personal project designed to store and manage account credentials l
 
 ### ✨ Features
 🔑 Master-password authentication
+
 🔒 AES-GCM encryption for stored credentials
+
 🛡️ Scrypt-based master-key derivation
+
 🔐 HKDF-based derivation of purpose-specific keys
+
 ➕ Add and update saved credentials
+
 🔎 Search for saved accounts
+
 📋 View stored entries
+
 🗑️ Delete saved entries
+
 🖥️ Interactive terminal interface using Rich and Questionary
+
 📁 Local JSON vault storage
 
 ##### 🧰 Built With
