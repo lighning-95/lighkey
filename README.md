@@ -39,7 +39,7 @@ Make sure __Python 3__ and __pip__ are installed on your system.
 
 #### 🪟 Windows
 
-Open PowerShell or Command Prompt.
+Open PowerShell or Command Prompt, then paste it.
 
 ```
 git clone https://github.com/lighning-95/lighkey.git
@@ -49,9 +49,9 @@ py app.py
 ```
 If "__py__" is unavailable, try '__python__" instead.
 
-#### 🐧 Linux  | 🍎 macOS  | 📱 Android (Termux)
+#### 🐧 Linux  | 🍎 macOS 
 
-Open Terminal.
+Open your Terminal, then paste it.
 
 ```
 git clone https://github.com/lighning-95/lighkey.git
@@ -66,6 +66,19 @@ If you are in linux and your distribution restricts system-wide pip installation
 ```
 python3 -m venv .venv
 source .venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 app.py
+```
+
+#### 📱 android (Termux)
+
+Open termux, then paste it.
+
+```
+pkg update -y && pkg upgrade -y
+pkg install python git python-cryptography -y
+git clone https://github.com/lighning-95/lighkey.git
+cd lighkey
 python3 -m pip install -r requirements.txt
 python3 app.py
 ```
