@@ -1,4 +1,5 @@
 from engine import *
+from password_generator.password_generator_cli import password_generator_cli as display_password_generator
 
 from rich.console import Console, Group
 from rich.panel import Panel
@@ -263,6 +264,7 @@ class Ux:
             instruction="Navigate with ↑ ↓ and press Enter",
             choices=[
                 questionary.Separator("─── PASSWORDS ───"),
+                questionary.Choice("  🪪  Generate Password", value="generate"),
                 questionary.Choice("  ➕  Add new account", value="add"),
                 questionary.Choice("  ✏️  Edit account", value="update"),
                 questionary.Choice("  🔎  Search accounts", value="search"),
@@ -908,7 +910,7 @@ class Ux:
         
 
 def ui_for_config():
-    """Set up the vault if it doesn't exist."""
+    """Set up the vault and master password if it doesn't exist."""
 
     if os.path.exists(VAULT):
         return
@@ -934,6 +936,7 @@ def login_and_get_master_key() -> bytes:
     """Prompt for the master password and unlock the vault"""
     
     while True:
+        ui.welcome()
         master_passwd = questionary.password(
             "Enter master password:",
             qmark="🗝️",
@@ -949,11 +952,14 @@ def login_and_get_master_key() -> bytes:
         console.print(
             '[bold blue]Verifying your master password...'
         )
+        
         master_key = Master.verify_master_password_and_get_master_key(master_passwd)
+        
         if not master_key:
             console.print(
                 f"[bold {RED}]✗ Incorrect master password. Try again.[/]"
             )
+            Ux.pause()
             continue
         return master_key
     
@@ -978,9 +984,10 @@ def main():
 
     while True:
         account_count: int = len(File.load_entries())
-        operation: str = ui.main_menu(account_count)
+        operation_value: str = ui.main_menu(account_count)
         
         functions: dict = {
+            "generate":display_password_generator,
             "add": ui.ui_for_add_entry,
             "update": ui.ui_for_update_entry,
             "search": ui.ui_for_search_entry,
@@ -988,10 +995,22 @@ def main():
             "delete": ui.ui_for_remove_entry,
             "lock":ui.ui_for_vault_lock,
         }
-        operation = functions.get(operation)
+        operation = functions.get(operation_value)
 
         if operation is None:
             raise AppExit
+
+        if operation_value == "generate":
+            try:
+                operation()
+            except (KeyboardInterrupt):
+                ...
+            except (ValueError, TypeError):
+                Ux.error_msg("Oops! An internal error occured",
+                             "lighkey is sorry for this error")
+                Ux.pause()
+            continue
+
 
         else:
             try:
@@ -1009,16 +1028,18 @@ def main():
                     
         
 if __name__ == "__main__":
+    ui = Ux()
     try:
         console = Console()
-        ui = Ux()
         main()
 
     except(KeyboardInterrupt, AppExit, EOFError):
         ui.bye()
         raise SystemExit(0)
 
-    except (ConfigError,
+    except (
+            ValueError,
+            ConfigError,
             FileError,
             VaultFormatError,
             EncodeError,   
