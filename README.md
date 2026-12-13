@@ -14,6 +14,8 @@ lighKey is a personal project designed to store and manage account credentials l
 
 🔐 HKDF-based derivation of purpose-specific keys
 
+🔑 Built-in password generator with URI safe mode and full ASCII mode
+
 ➕ Add and update saved credentials
 
 🔎 Search for saved accounts
@@ -101,6 +103,20 @@ lighKey stores its local vault in:
 .Vault.json in project directory
 
 Keep this file private and maintain a secure backup. Never upload your vault or real credentials to internet.
+
+
+### 🔑 Password generator
+
+- Cryptographically Secure Generation - Uses Python's secrets module to generate cryptographically strong, unpredictable passwords.
+
+- URI-Safe Mode – Uses URL-safe special characters (-, _, ., ~) to ensure compatibility with URLs.
+  
+- Full ASCII Mode – Supports uppercase letters, lowercase letters, digits, and all ASCII punctuation characters.
+  
+- Character Diversity – Guarantees at least one uppercase letter, one lowercase letter, one digit, and one special character in every generated password.
+  
+- Customizable Length – Supports password lengths ranging from 4 to 256 characters.
+
 
 ### 🔐 Security Notice
 
