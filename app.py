@@ -1,4 +1,4 @@
-from engine import *
+from engine.engine import *
 from password_generator.password_generator_cli import password_generator_cli as display_password_generator
 
 from rich.console import Console, Group
@@ -7,7 +7,7 @@ from rich.align import Align
 from rich.table import Table
 from rich.text import Text
 from rich import box
-import questionary, string
+import questionary, string, os
 
 # colors 
 LAVENDER = "#b4befe"
@@ -101,14 +101,18 @@ def _config_set_new_master_password() -> str:
 class AppExit(Exception):
     """Signal that the app should exit"""
 
+
+
+def clear():
+    os.system("clear")
+
 class Ux:
     """Handle the terminal UI and user interactions"""
 
     def welcome(self):
         """Show the welcome screen"""
 
-        console.clear()
-
+        clear()
         title = Text(justify="center")
         title.append("ligh", style="bold #b4befe")
         title.append("Key", style="bold #89dceb")
@@ -147,7 +151,7 @@ class Ux:
     def bye(self):
         """Show the exit screen"""
 
-        console.clear()
+        clear()
 
         title = Text()
         title.append("ligh", style=f"bold {LAVENDER}")
@@ -227,7 +231,7 @@ class Ux:
     def main_menu(self, account_count=0) -> str:
         """Show the main menu and return the selected action"""
 
-        console.clear()
+        clear()
 
         stats = Table.grid(expand=True, padding=(1, 3))
         stats.add_column(justify="center")
@@ -561,6 +565,9 @@ class Ux:
             content.append("PASSWORD\n", style=f"bold {GREEN}")
             content.append(passwd, style=f"bold {GREEN}")
             console.print()
+
+            clear()
+
             console.print(
                 Panel(
                     content,
@@ -605,7 +612,9 @@ class Ux:
             else: 
                 data: tuple = Entries.search_entry(master_key,search_key,aes,site_name)
                 if data:
+                    
                     show = show_entry(data[0],data[1],data[1+1])
+
                     if show is None:
                         return
                     if show :
@@ -645,6 +654,8 @@ class Ux:
                     if ask is None or not ask:
                         continue
                 break
+            
+            clear()
 
             console.print()
             console.print(
@@ -663,9 +674,9 @@ class Ux:
                 content.append(f"{site}\n\n", style=TEXT)
                 content.append("USERNAME\n", style=f"bold {TEAL}")
                 content.append(f"{user}\n\n", style=TEXT)
-                content.append("PASSwORD\n", style=f"bold {GREEN}")
+                content.append("PASSWORD\n", style=f"bold {GREEN}")
                 content.append(
-                    passwd if reveal else "•" * min(len(passwd), 16),
+                    passwd if reveal else "•" * 10,
                     style=TEXT if reveal else MUTED,
                 )
                 content.append("\n\n")
@@ -880,7 +891,7 @@ class Ux:
     def ui_for_vault_lock(self,*args: any) -> None:
         """Show the locked screen and return to login"""
 
-        console.clear()
+        clear()
         
         title = Text()
         title.append("ligh", style=f"bold {LAVENDER}")
@@ -970,7 +981,7 @@ def main():
 
     ui.welcome()
     Ux.pause()
-    console.clear()
+    clear()
     ui_for_config()
     master_key: bytes = login_and_get_master_key()
    

@@ -1,4 +1,5 @@
 import json , os
+from engine.atomic_write import atomic_write
 from pathlib import Path
 from functools import wraps
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -27,13 +28,8 @@ class DecodeError(Exception):
     """raised data could not be decoded from stored data """
 
 
-def create_private_file(path: Path, data: dict) -> None:
-    """Creates a private JSON file without overwriting an existing one"""
-    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    with os.fdopen(fd, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=1)
 
-
+    
 
 def config(master_passwd) -> None:
     """Sets up the password managers vaults configuration"""
@@ -63,7 +59,7 @@ def config(master_passwd) -> None:
     }
 
     try:
-        create_private_file(VAULT, json_data)
+        atomic_write(VAULT, json_data)
     except OSError as e:
         raise ConfigError from e
 
@@ -112,7 +108,7 @@ class Master:
     
 
     @staticmethod
-    def get_key(key_salt: bytes, master_key: bytes, site_name: str = "Optional") -> bytes:
+    def get_key(key_salt: bytes, master_key: bytes, site_name: str = "_Optional_:_site_id_") -> bytes:
         """Derives a key from the master key for specific purposes or site id"""
         return HKDF(
             SHA256(),
@@ -199,8 +195,7 @@ class File:
 
         data: dict = File.load_metadata()
         data["entries"] = entry
-        with open(VAULT, 'w', encoding='utf-8') as f:
-            json.dump(data, f,indent=2) 
+        atomic_write(VAULT, data)
 
 
 
@@ -214,8 +209,9 @@ class Entries:
         old_data = File.load_entries()
         search_id: bytes = Master.get_key(search_key ,master_key ,site_name) 
         
-        return True if search_id.hex() in old_data else False
-    
+        is_exists: bool = True if search_id.hex() in old_data else False
+
+        return is_exists 
 
     @staticmethod
     @global_error_handler
