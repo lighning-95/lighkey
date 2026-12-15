@@ -16,6 +16,8 @@ lighKey is a personal project designed to store and manage account credentials l
 
 🔑 Built-in password generator with URI safe mode and full ASCII mode
 
+📁 Local JSON vault storage with atomic writes
+
 ➕ Add and update saved credentials
 
 🔎 Search for saved accounts
@@ -26,7 +28,7 @@ lighKey is a personal project designed to store and manage account credentials l
 
 🖥️ Interactive terminal interface using Rich and Questionary
 
-📁 Local JSON vault storage
+
 
 ##### 🧰 Built With
 - Python
@@ -39,17 +41,6 @@ lighKey is a personal project designed to store and manage account credentials l
 
 Make sure __Python 3__ and __pip__ are installed on your system.
 
-#### 🪟 Windows
-
-Open PowerShell or Command Prompt, then paste it.
-
-```
-git clone https://github.com/lighning-95/lighkey.git
-cd lighkey
-py -m pip install -r requirements.txt
-py app.py
-```
-If "__py__" is unavailable, try '__python__" instead.
 
 #### 🐧 Linux  | 🍎 macOS 
 
@@ -86,7 +77,7 @@ python3 app.py
 ```
 
 
-__Note:__ lighKey's Scrypt configuration may require around __1 GiB__ of memory for a derivation, plus additional overhead. Ensure your device has sufficient available memory.
+__Note:__ lighKey's Scrypt configuration may require around __512 MiB__ of memory for a derivation, plus additional overhead. Ensure your device has sufficient available memory.
 
 #### 🚀 Usage
 
@@ -98,12 +89,13 @@ __After installation and launching lighkey__.
 
 #### 📂 Storage
 
-lighKey stores its local vault in:
+__lighKey stores its local vault in:__
 
 .Vault.json in project directory
 
-Keep this file private and maintain a secure backup. Never upload your vault or real credentials to internet.
-
+- Keep this file private and maintain a secure backup.
+- Never upload your vault or real credentials to internet.
+- __Atomic Writes:__ lighKey uses atomic write operations when updating the vault to help prevent data corruption or partial writes if an operation is interrupted.
 
 ### 🔑 Password generator
 
@@ -118,19 +110,13 @@ Keep this file private and maintain a secure backup. Never upload your vault or 
 - Customizable Length – Supports password lengths ranging from 4 to 256 characters.
 
 
-### 🔐 Security Notice
+ ## 🔐 Security Notice
 
-lighKey uses established cryptographic libraries, but it has not been independently audited and should not yet be considered a verified secure password manager.
-Use a strong, unique master password.
-Keep your device, vault, and backups secure.
-Do not upload vault data, passwords, or secret key material to the internet.
-The device secret is stored alongside the vault, so it does not provide independent protection if both are obtained by an attacker.
-
-Encryption cannot protect credentials while they are exposed in application memory or on a compromised device.
-
-Review error handling, file permissions, vault integrity, backups, and key management before relying on this project for important accounts.
-
-This project is intended for learning and personal development. Use at your own risk.
+lighKey uses established cryptographic libraries (__Scrypt__, __HKDF__, and __AES-GCM__) alongside __atomic file writes__ (__0o600__ permissions) to protect your vault against both offline attacks and mid-save corruption. However, as a personal open-source project, it has not undergone a formal third-party security audit—please review the code and keep a few best practices in mind:
+- __Protect Your Master Password:__ Choose a strong, unique master password—there is no way to recover your vault if it is forgotten.
+- __Keep Your Vault & Backups Private:__ Never upload _.VAULT.json_, _passwords_, or _secret key material_ to public repositories or unencrypted cloud storage. Keep regular backups of your vault file in a safe place.
+ • __Device & Malware Security:__ Encryption protects your vault while it is locked on disk, not while credentials are unlocked in active memory or if your device is compromised with malware (such as keyloggers or spyware that can capture your master password as you type it).
+ • __Personal Use Disclaimer:__ This project is built for personal use, transparency, and learning. Verify your backups and setup before relying on it for critical accounts.
 
 ### 🛠️ Requirements
 
