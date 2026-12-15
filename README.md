@@ -115,8 +115,8 @@ __lighKey stores its local vault in:__
 lighKey uses established cryptographic libraries (__Scrypt__, __HKDF__, and __AES-GCM__) alongside __atomic file writes__ (__0o600__ permissions) to protect your vault against both offline attacks and mid-save corruption. However, as a personal open-source project, it has not undergone a formal third-party security audit—please review the code and keep a few best practices in mind:
 - __Protect Your Master Password:__ Choose a strong, unique master password—there is no way to recover your vault if it is forgotten.
 - __Keep Your Vault & Backups Private:__ Never upload _.VAULT.json_, _passwords_, or _secret key material_ to public repositories or unencrypted cloud storage. Keep regular backups of your vault file in a safe place.
- • __Device & Malware Security:__ Encryption protects your vault while it is locked on disk, not while credentials are unlocked in active memory or if your device is compromised with malware (such as keyloggers or spyware that can capture your master password as you type it).
- • __Personal Use Disclaimer:__ This project is built for personal use, transparency, and learning. Verify your backups and setup before relying on it for critical accounts.
+- __Device & Malware Security:__ Encryption protects your vault while it is locked on disk, not while credentials are unlocked in active memory or if your device is compromised with malware (such as keyloggers or spyware that can capture your master password as you type it).
+- __Personal Use Disclaimer:__ This project is built for personal use, transparency, and learning. Verify your backups and setup before relying on it for critical accounts.
 
 ### 🛠️ Requirements
 
